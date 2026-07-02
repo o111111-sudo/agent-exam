@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Agent 应用开发实习生 50 道高频面试题，涵盖大模型、Agent 架构、RAG、工程实践与场景设计。">
+  <meta name="keywords" content="AI Agent,面试题,实习生,大模型,RAG,应用开发">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="AI Agent 面试 50 题">
+  <meta property="og:description" content="从原理到实战，快速准备 AI Agent 应用开发实习面试。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4b942">
+  <title>AI Agent 面试 50 题｜应用开发实习生</title>
+  <style>
+    :root{--ink:#19221d;--muted:#69736d;--line:#dfe5e0;--paper:#f7f6f0;--card:#fff;--yellow:#f4b942;--yellow-soft:#fff2c9;--green:#184f3b;--green-soft:#e5f0e9;--shadow:0 12px 30px rgba(28,45,35,.08);--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{padding:20px 0;border-bottom:1px solid rgba(25,34,29,.09)}nav{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.02em}.brand span{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:9px;border-radius:10px;background:var(--yellow)}.nav-note{font-size:14px;color:var(--muted)}
+    .hero{padding:76px 0 54px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;background:var(--yellow-soft);font-size:13px;font-weight:700}.hero-grid{display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:end}.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.055em;margin:22px 0 20px;max-width:820px}.hero h1 em{font-style:normal;color:var(--green);position:relative}.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0}.hero-card{background:var(--green);color:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow)}.hero-card strong{font-size:48px;line-height:1}.hero-card small{display:block;color:#bcd2c7;margin-top:9px}.hero-card ul{padding-left:18px;margin:22px 0 0;color:#edf6f1;font-size:14px}
+    .toolbar-shell{position:sticky;top:0;z-index:20;padding:12px 0;background:rgba(247,246,240,.91);backdrop-filter:blur(14px)}.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:12px}.search{position:relative}.search input{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 44px;font-size:15px;outline:none}.search input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(244,185,66,.18)}.search svg{position:absolute;left:16px;top:14px;color:var(--muted)}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:2px}.filter{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 15px;font-weight:650;color:var(--muted);cursor:pointer}.filter.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .status{display:flex;justify-content:space-between;align-items:center;margin:30px 0 18px}.status h2{margin:0;font-size:23px}.status p{margin:0;color:var(--muted);font-size:14px}.progress{width:170px;height:7px;border-radius:99px;background:#e1e5e1;overflow:hidden}.progress i{display:block;width:0;height:100%;background:var(--green);transition:.3s}
+    .list{display:grid;gap:12px;padding-bottom:80px}.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}.item:hover{border-color:#c8d0ca;box-shadow:0 8px 22px rgba(28,45,35,.05)}.item[open]{box-shadow:var(--shadow);border-color:transparent}.item summary{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:20px 22px;cursor:pointer;list-style:none}.item summary::-webkit-details-marker{display:none}.num{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#f0f2ef;color:var(--muted);font-size:13px;font-weight:800}.item[open] .num{background:var(--yellow)}.q{font-size:17px;font-weight:750;letter-spacing:-.01em}.meta{display:flex;gap:8px;align-items:center;margin-top:5px}.tag{font-size:12px;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:999px}.chev{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--paper);transition:.2s}.item[open] .chev{transform:rotate(180deg);background:var(--yellow-soft)}.answer{border-top:1px solid var(--line);padding:24px 24px 25px 90px}.answer-label{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:7px;background:var(--yellow-soft);font-size:12px;font-weight:800;color:#6c531b}.answer-lead{font-size:16px;font-weight:700;color:var(--green);margin:0 0 18px}.points-title{font-size:13px;font-weight:800;margin:0 0 7px;color:var(--ink)}.answer ul{margin:0;padding-left:20px;color:#435048}.answer li+li{margin-top:7px}.follow-box{margin-top:20px;padding:17px 18px;border-radius:13px;background:#f4f7f4;border-left:4px solid var(--green)}.follow{font-size:14px;font-weight:750;color:var(--ink)}.follow-answer{margin:7px 0 0;color:#536159;font-size:14px}.answer-bottom{display:flex;justify-content:flex-end;margin-top:14px}.master{border:0;border-radius:10px;padding:9px 13px;background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap}.master.done{background:var(--green);color:#fff}.empty{text-align:center;padding:70px 20px;background:#fff;border-radius:18px;color:var(--muted)}footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.tip{padding:18px 20px;margin-bottom:28px;background:var(--yellow-soft);border-radius:14px;color:#5d4a20}.tip strong{color:var(--ink)}
+    @media(max-width:760px){.hero{padding:48px 0 36px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-card{display:none}.toolbar{grid-template-columns:1fr}.filters{height:42px}.filter{height:40px}.item summary{grid-template-columns:40px 1fr auto;gap:11px;padding:17px 15px}.num{width:38px;height:38px}.q{font-size:15px}.answer{padding:20px}.answer-bottom{align-items:flex-start;flex-direction:column}.status{align-items:flex-start;gap:10px;flex-direction:column}.nav-note{display:none}}
+    @media print{header,.toolbar-shell,.master,footer{display:none}.hero{padding:20px 0}.hero-card{display:none}.hero-grid{display:block}.hero h1{font-size:36px}.item{break-inside:avoid}.item:not([open]) .answer{display:block}.chev{display:none}.list{gap:8px}.answer{padding:16px 22px}.item summary{padding:15px 22px}}
+  </style>
+</head>
+<body>
+  <header><nav class="wrap"><div class="brand"><span>AI</span>Agent Interview Kit</div><div class="nav-note">实习生 · 应用开发方向</div></nav></header>
+  <main>
+    <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">⚡ 高频题库 · 2026 求职版</div><h1>AI Agent 面试<br><em>50 题</em>速通指南</h1><p>不背长篇定义，只抓面试官真正想听的：核心概念、工程取舍、排障思路和项目表达。</p></div><aside class="hero-card"><strong>50</strong><small>道核心问题 · 5 个能力模块</small><ul><li>先用一句话给结论</li><li>再讲原理与工程取舍</li><li>最后用项目案例收尾</li></ul></aside></div></section>
+    <div class="toolbar-shell"><div class="wrap toolbar"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="搜索：RAG、ReAct、幻觉、记忆……" aria-label="搜索面试题"></label><div class="filters" id="filters" aria-label="题目分类"></div></div></div>
+    <section class="wrap"><div class="status"><div><h2 id="result-title">全部问题</h2><p id="result-count">共 50 题</p></div><div><p id="progress-text">已掌握 0 / 50</p><div class="progress"><i id="progress-bar"></i></div></div></div><div class="tip"><strong>推荐答题结构：</strong>一句话结论 → 关键原理 → 工程取舍 → 你的项目案例。每题控制在 1～2 分钟。</div><div class="list" id="list"></div></section>
+  </main>
+  <footer><div class="wrap">AI Agent 应用开发实习生面试题库 · 内容可直接打印复习</div></footer>
+  <script>
+  (() => {
+    'use strict';
+    const questions = [
+      ['基础原理','什么是 AI Agent？它与普通聊天机器人有什么区别？','Agent 是能感知环境、规划步骤、调用工具并根据结果继续行动的模型系统。',['聊天机器人通常只生成一次回复；Agent 形成“观察—思考—行动—再观察”的闭环。','核心组件包括大模型、工具、状态或记忆、规划策略和终止条件。','回答时重点说明“自主执行任务”和“与外部环境交互”。'],'追问：什么场景其实不需要 Agent？'],
+      ['基础原理','一个完整的 Agent 系统通常由哪些模块组成？','至少包含模型、指令、工具、状态管理和执行循环。',['模型负责理解与决策，Prompt 规定角色、目标和边界。','工具层连接搜索、数据库、代码执行或业务 API。','状态与记忆保存上下文；调度器控制循环、重试、超时和停止。'],'追问：哪个模块最容易造成线上故障？'],
+      ['基础原理','什么是 Function Calling / Tool Calling？','把 AI 想成前台：它自己不会查天气，但它会填写一张“调用单”，告诉程序要使用哪个工具、需要什么信息。程序收到调用单后，才真正去查天气。',['举例：你问“北京今天天气如何？”AI 会生成：调用天气工具，城市=北京。','AI 只负责选择工具和填写信息；真正访问天气网站的是后端程序。','工具返回“北京 28℃”后，AI 再把结果整理成一句容易理解的话回复你。'],'追问：如果 AI 把工具需要的信息填错了怎么办？'],
+      ['基础原理','ReAct 模式是什么？','ReAct 将推理与行动交替进行，让 Agent 根据工具观察结果逐步推进。',['典型循环是 Thought、Action、Observation，但生产中不应向用户暴露内部思维链。','优点是适合多步、信息不完整的任务；缺点是调用次数和延迟较高。','可通过最大步数、工具白名单和结果摘要控制成本。'],'追问：ReAct 什么时候会陷入死循环？'],
+      ['基础原理','什么是 Prompt Engineering？系统提示词应包含什么？','Prompt Engineering 是用明确指令、上下文和输出约束稳定模型行为。',['系统提示词通常包含角色、目标、可用工具、行为边界、失败策略和输出格式。','用示例解决格式歧义，用分隔符区分指令与数据。','Prompt 不是安全边界，关键权限必须由代码控制。'],'追问：怎样判断 Prompt 改动真的有效？'],
+      ['基础原理','Temperature、Top-p 对 Agent 有什么影响？','它们控制采样随机性；Agent 的工具选择通常偏向低随机性。',['低 temperature 更稳定、可复现，适合参数抽取和流程执行。','创意生成可适度提高随机性，但关键动作仍需结构化约束。','不同模型的参数含义和支持范围可能不同，要以实际评测为准。'],'追问：temperature 设为 0 就完全确定吗？'],
+      ['基础原理','上下文窗口是什么？超出后怎么处理？','上下文窗口是单次推理可处理的 token 上限。',['不能简单无限拼接历史，否则成本和噪声都会增加。','常用方法是滑动窗口、历史摘要、重要信息提取和外部记忆检索。','要保留目标、约束和关键工具结果，优先丢弃重复与低价值内容。'],'追问：摘要会丢信息，如何降低风险？'],
+      ['基础原理','Token 是什么？如何估算模型调用成本？','Token 是模型处理文本的基本单位，成本通常按输入和输出 token 分别计费。',['中文一个字不一定等于一个 token，必须用对应 tokenizer 或接口统计。','成本由调用次数、上下文长度、输出长度和模型单价共同决定。','可用缓存、裁剪上下文、小模型路由和限制输出降低成本。'],'追问：如何发现异常 token 消耗？'],
+      ['基础原理','什么是结构化输出？为什么 Agent 需要它？','结构化输出让模型按 JSON Schema 等固定格式返回数据。',['便于程序解析、校验和接入后续流程。','需要校验类型、枚举、必填字段，并为解析失败准备重试或修复。','结构正确不等于内容正确，业务规则仍需二次验证。'],'追问：JSON 合法但业务参数错误怎么办？'],
+      ['基础原理','大模型幻觉是什么？如何降低？','幻觉是模型生成看似合理但缺乏依据或事实错误的内容。',['用 RAG 或可信工具提供证据，并要求答案引用来源。','对高风险结论设置规则校验、人工确认或拒答。','降低随机性只能改善稳定性，不能从根本上消除幻觉。'],'追问：如何量化幻觉率？'],
+      ['Agent架构','Single-Agent 与 Multi-Agent 如何选择？','默认先用单 Agent；只有角色分工确实带来收益时再引入多 Agent。',['多 Agent 可分离规划、执行和审查，但通信会增加成本、延迟和错误链。','任务可并行、专业边界清晰时，多 Agent 更有价值。','应通过基准任务对比成功率，而不是为了架构新颖而拆分。'],'追问：多 Agent 如何避免互相重复工作？'],
+      ['Agent架构','什么是 Agent 的规划（Planning）？','规划是把目标拆成可执行步骤，并根据执行反馈动态调整。',['简单任务可用固定工作流，开放任务可由模型动态规划。','计划应记录依赖、完成条件和失败后的替代路径。','规划过细会增加调用，过粗则无法可靠执行。'],'追问：Plan-and-Execute 与 ReAct 有何区别？'],
+      ['Agent架构','Workflow 和 Agent 有什么区别？','Workflow 路径主要由代码预先定义，Agent 的下一步由模型动态决定。',['确定、重复、高风险流程优先 Workflow。','环境变化大、步骤难预先穷举时才需要 Agent 自主性。','生产系统常用混合模式：固定骨架内允许局部智能决策。'],'追问：审批流应该用哪一种？'],
+      ['Agent架构','如何设计 Agent 的状态机？','用明确状态、转换条件和终止状态约束执行过程。',['状态可包括待规划、执行中、等待工具、需人工确认、完成和失败。','每次转换应可记录、可重放，并限制非法跳转。','图结构适合有分支、循环、并行和恢复需求的任务。'],'追问：状态应放内存还是数据库？'],
+      ['Agent架构','如何防止 Agent 无限循环？','同时设置步数、时间、预算和重复行为检测。',['最大迭代次数只是底线，还要检测相同工具和相似参数的重复调用。','定义清晰成功条件；连续无进展时主动停止或转人工。','记录每一步原因和结果，便于定位循环来源。'],'追问：停止后怎样给用户有用的反馈？'],
+      ['Agent架构','如何设计工具描述，让模型选对工具？','工具名、用途、适用边界和参数说明都要具体且互不重叠。',['描述要说明何时用、何时不用，并给关键参数示例。','功能相近工具容易混淆，可合并或增加路由层。','用真实任务统计工具选择准确率，持续优化描述。'],'追问：工具数量很多时怎么办？'],
+      ['Agent架构','Agent 如何处理工具调用失败？','先区分可重试与不可重试错误，再采用有限次数的退避重试。',['超时和限流可重试；权限错误或参数违规通常不应盲目重试。','向模型返回简洁、结构化的错误，避免泄露敏感堆栈。','准备降级工具、缓存结果或人工接管。'],'追问：如何避免重试造成重复下单？'],
+      ['Agent架构','什么是幂等性？为什么工具调用需要它？','同一请求执行多次与执行一次的业务结果相同，就是幂等。',['网络重试可能让写操作重复发生，例如重复扣款或发邮件。','可使用幂等键、唯一约束和操作状态表。','读操作通常天然幂等，写操作必须专门设计。'],'追问：幂等键由谁生成和保存？'],
+      ['Agent架构','如何实现 Human-in-the-loop？','在高风险、低置信度或不可逆操作前暂停并请求人工确认。',['确认界面应展示动作、参数、依据和潜在影响。','人工可批准、修改或拒绝，结果要写回状态继续执行。','不要让模型自行绕过审批；审批规则由代码执行。'],'追问：哪些操作必须人工确认？'],
+      ['Agent架构','什么是模型路由（Model Routing）？','根据任务难度、延迟、成本和风险选择不同模型。',['简单分类和抽取交给小模型，复杂规划和长文本交给强模型。','可用规则路由，也可用分类器判断难度。','需要监控路由后的质量，避免只省成本却降低成功率。'],'追问：如何制定路由阈值？'],
+      ['RAG与记忆','什么是 RAG？完整流程是什么？','RAG 在生成前检索外部知识，把相关内容作为证据提供给模型。',['流程通常是切分、向量化、索引、查询改写、召回、重排和生成。','它适合知识频繁更新或需要引用私有数据的场景。','效果上限常由数据质量和检索质量决定，不只是生成模型。'],'追问：RAG 与微调如何选择？'],
+      ['RAG与记忆','Embedding 是什么？','Embedding 将文本映射为向量，使语义相近内容在向量空间更接近。',['用于语义检索、聚类、推荐和去重。','必须使用匹配的向量维度与距离度量。','更大的 embedding 模型不一定对所有领域都更好，需要评测。'],'追问：余弦相似度和欧氏距离有何区别？'],
+      ['RAG与记忆','文档切分（Chunking）应该怎么做？','切分要在语义完整、检索精度和上下文成本之间平衡。',['按标题、段落或代码结构切分通常优于固定字符硬切。','保留适量 overlap，避免跨块信息断裂。','表格、代码和长条款应采用专门策略，并保留来源元数据。'],'追问：chunk 太大或太小分别有什么问题？'],
+      ['RAG与记忆','向量数据库的作用是什么？','它负责存储向量并高效完成相似度检索及元数据过滤。',['常见能力包括近似最近邻索引、过滤、更新和持久化。','选型看数据规模、延迟、过滤能力、运维成本和一致性需求。','小规模原型不一定需要独立向量数据库。'],'追问：你用过哪些向量数据库？'],
+      ['RAG与记忆','什么是混合检索（Hybrid Search）？','它结合关键词检索与向量检索，兼顾精确匹配和语义匹配。',['专有名词、编号和日期适合关键词；同义表达适合向量。','可用 RRF 等方法融合不同排序结果。','混合检索通常比单一方法更稳，但仍需在领域数据上调参。'],'追问：什么是 BM25？'],
+      ['RAG与记忆','什么是 Rerank？为什么需要重排？','重排模型对初次召回结果做更精细的相关性排序。',['向量召回快但判断较粗；Reranker 更准但计算更贵。','通常先召回较多候选，再重排并选少量内容进上下文。','要同时观察召回率、最终排序质量和额外延迟。'],'追问：Top-k 应该如何设置？'],
+      ['RAG与记忆','如何评估 RAG 系统？','分别评估检索、生成和端到端任务效果。',['检索看 Recall@k、MRR、nDCG；生成看忠实度、答案相关性和引用准确率。','建立带标准答案和证据文档的测试集。','LLM-as-Judge 可提高效率，但需用人工样本校准偏差。'],'追问：没有标注数据怎么开始评估？'],
+      ['RAG与记忆','Agent 的短期记忆和长期记忆有什么区别？','短期记忆服务当前会话，长期记忆跨会话保存稳定、有价值的信息。',['短期记忆通常来自上下文或状态；长期记忆存入数据库或向量库。','长期记忆应先抽取、去重和确认，不能保存所有对话。','用户应能查看、更正和删除长期记忆。'],'追问：哪些信息不应该进入长期记忆？'],
+      ['RAG与记忆','如何解决对话历史越来越长的问题？','通过窗口裁剪、分层摘要和按需检索控制上下文。',['近期消息保留原文，较早内容压缩为结构化摘要。','把用户偏好、任务状态和事实分别存储，使用时按需取回。','定期检查摘要漂移，关键约束保留原始证据。'],'追问：如何验证摘要没有改变原意？'],
+      ['RAG与记忆','知识库更新后如何保证检索一致性？','建立可追踪的增量索引和版本切换机制。',['用文档 ID、内容哈希和版本号识别新增、修改、删除。','新索引验证通过后再原子切换，避免半更新状态。','记录每条答案使用的文档版本，便于审计与回滚。'],'追问：删除文档时向量如何同步删除？'],
+      ['工程实践','如何评估一个 Agent 是否“好用”？','核心看任务成功率，同时平衡正确性、成本、延迟和安全性。',['离线建立代表性测试集，线上看完成率、重试率、人工接管率和用户反馈。','多步任务要定位每一步失败，而不是只看最终答案。','评测集应持续加入线上失败案例，防止指标失真。'],'追问：什么是 Agent trajectory evaluation？'],
+      ['工程实践','如何做 Agent 的日志与可观测性？','给一次用户任务分配 trace_id，记录每个模型和工具步骤。',['记录模型版本、Prompt 版本、输入输出 token、耗时、错误和工具参数摘要。','敏感信息需要脱敏，内部推理不应直接落日志。','用分布式追踪定位慢调用和错误链路。'],'追问：线上问题如何复现？'],
+      ['工程实践','如何降低 Agent 的响应延迟？','先测量耗时分布，再减少串行调用和不必要上下文。',['可并行执行无依赖工具，使用流式输出和缓存。','简单步骤路由到更快模型，限制检索数量和生成长度。','速度优化不能牺牲关键校验与安全步骤。'],'追问：首 token 延迟和总延迟有何区别？'],
+      ['工程实践','如何降低 Agent 的运行成本？','减少调用次数、压缩上下文，并按任务难度使用合适模型。',['缓存稳定的系统提示、检索结果和确定性工具结果。','在状态中保存结构化结果，避免每轮重复传完整历史。','按任务和用户统计 token 成本，设置预算与告警。'],'追问：缓存会带来哪些一致性问题？'],
+      ['工程实践','如何测试 Agent 应用？','采用单元测试、集成测试、离线评测和线上监控的分层策略。',['工具函数和业务规则做确定性单元测试。','模型节点用固定数据集检查格式、工具选择和任务成功率。','端到端测试覆盖超时、空结果、错误参数和人工审批等异常路径。'],'追问：模型输出不稳定，断言怎么写？'],
+      ['工程实践','Prompt 如何做版本管理？','把 Prompt 当作代码：版本化、评审、评测后发布并支持回滚。',['记录模板、变量、模型参数和对应评测结果。','不要直接在线覆盖；使用灰度或 A/B 测试。','日志要能追溯每次请求使用的 Prompt 版本。'],'追问：怎样避免训练集泄漏到评测集？'],
+      ['工程实践','什么是 Prompt Injection？如何防御？','它是恶意内容诱导模型忽略原指令或泄露、误用能力。',['把外部内容视为不可信数据，明确标记并隔离。','工具权限最小化，敏感操作需要代码校验与人工批准。','结合输入检测、输出过滤、域名白名单和安全测试；不能只靠一句 Prompt。'],'追问：间接 Prompt Injection 是什么？'],
+      ['工程实践','如何保护 API Key 和用户隐私？','密钥只保存在服务端安全配置中，绝不能进入前端或 Prompt。',['使用环境变量或密钥管理服务，定期轮换并按最小权限授权。','日志与追踪需脱敏，个人数据设置保存期限和删除机制。','发送给第三方模型前评估数据范围、合规要求和用户授权。'],'追问：发现密钥泄露后怎么处理？'],
+      ['工程实践','流式输出是如何实现的？','服务端通过 SSE 或 WebSocket 持续把模型增量结果推给前端。',['SSE 实现简单，适合单向文本流；WebSocket 适合双向实时交互。','前端需要处理断线、取消、重复片段和结束事件。','工具执行期间应展示明确状态，而不是让用户面对空白。'],'追问：如何支持用户中途停止生成？'],
+      ['工程实践','SSE 和 WebSocket 应该怎么选？','只有服务器持续推送时优先 SSE；需要频繁双向通信时选 WebSocket。',['SSE 基于 HTTP，自动重连较方便，文本事件足够覆盖多数聊天场景。','WebSocket 连接更灵活，但心跳、扩容和断线恢复更复杂。','选型应看通信模式，不要只看技术热度。'],'追问：反向代理可能带来什么问题？'],
+      ['工程实践','异步任务和消息队列在 Agent 中有什么用？','它们用于解耦耗时步骤、削峰和可靠重试。',['长文档处理、批量工具调用和后台评测适合异步执行。','任务要有状态、超时、重试上限和死信处理。','消费者必须考虑幂等，前端可轮询或订阅任务进度。'],'追问：任务执行一半服务重启怎么办？'],
+      ['工程实践','如何设计 Agent 服务的错误处理？','错误要分类、可追踪，并给用户可行动的反馈。',['区分输入错误、模型错误、工具错误、权限错误和系统错误。','内部保留 trace_id 与诊断信息，对用户隐藏敏感细节。','可恢复错误自动重试，不可恢复错误快速失败或转人工。'],'追问：全局异常处理应该返回什么？'],
+      ['工程实践','如何让 Agent 支持并发和扩展？','服务尽量无状态，把会话状态和任务锁放到共享存储。',['使用异步 I/O、连接池和限流，避免单个慢任务占满资源。','按任务 ID 做锁或乐观并发控制，防止同一会话同时推进。','横向扩容前要确认队列、缓存和数据库没有单点瓶颈。'],'追问：如何处理同一用户的并发消息？'],
+      ['项目场景','请介绍一个你做过的 AI Agent 项目。','按“问题—方案—难点—结果—反思”讲，突出你亲自完成的部分。',['先说明用户和真实痛点，不要一上来罗列框架名。','画清数据流：输入、Agent 决策、工具、状态和输出。','用成功率、延迟、成本或用户反馈量化结果，并坦诚仍有的限制。'],'追问：如果重做一次，你会改什么？'],
+      ['项目场景','设计一个客服 Agent，你会怎么做？','用意图识别加受控工作流，知识问答走 RAG，业务操作走工具。',['账户、退款等操作先鉴权；高风险动作必须确认。','无答案或低置信度时转人工，并携带对话摘要和已查信息。','指标包括解决率、转人工率、错误操作率、延迟和满意度。'],'追问：如何避免错误退款？'],
+      ['项目场景','设计一个能使用浏览器的 Agent，要注意什么？','将浏览器能力拆成受限工具，并对页面内容和关键操作进行安全隔离。',['页面文本可能包含间接注入，不能把它当系统指令。','限制可访问域名、下载类型和登录态；提交、付款前人工确认。','每步保存页面状态、动作和结果，支持超时、回退与审计。'],'追问：页面结构变化后如何提高鲁棒性？'],
+      ['项目场景','如果 Agent 总是选错工具，你怎么排查？','先看轨迹和混淆样本，判断是描述、上下文、模型还是工具设计问题。',['检查工具名称和用途是否重叠、参数说明是否含糊。','补充对比例子，减少同时暴露的工具，或增加独立路由器。','建立工具选择测试集，对修改前后准确率做回归。'],'追问：换更强模型一定能解决吗？'],
+      ['项目场景','如果 RAG 答案不准确，你怎么排查？','按“数据—切分—召回—重排—生成”逐层定位。',['先确认标准答案是否存在于知识库且版本正确。','若文档未召回，检查查询改写、切分、embedding 和过滤；若已召回，检查排序与 Prompt。','用失败样本构建评测集，避免只凭几次手工试验调参。'],'追问：如何区分检索错误和生成错误？'],
+      ['项目场景','如何从 0 到 1 上线一个 Agent MVP？','先限定一个高价值、可评估的窄场景，再做最小闭环。',['定义输入、成功标准、不可做事项和人工兜底。','优先使用少量可靠工具与固定流程，建立日志和 20～50 个评测样本。','小流量灰度，上线后收集失败轨迹，再决定是否增加自主性。'],'追问：你会先做哪些指标看板？'],
+      ['项目场景','你如何看待 AI Agent 应用开发的技术边界？','Agent 擅长处理模糊信息和辅助决策，但不应无约束接管高风险业务。',['模型输出具有概率性，关键事实和权限必须由确定性系统兜底。','复杂度应与业务价值匹配，很多场景用搜索、规则或普通工作流更可靠。','优秀工程不是让 Agent 做得更多，而是清楚哪些该做、哪些不该做。'],'追问：未来一年你最想深入哪个方向？']
+    ];
+    const followAnswers = [
+      '查一次天气、改一段文字这类一步就能完成的任务，普通模型或固定流程更快、更便宜，不必上 Agent。',
+      '工具层最容易出线上故障，因为它连接真实系统，会遇到超时、限流、权限和脏数据。',
+      '程序先检查“调用单”是否合格。例如天气工具只接受城市名，AI 却填了年龄，程序就不执行，而是告诉 AI 重新填写。重新填写仍然不对，就停止操作并请用户补充信息。',
+      '模型没看到明确的完成条件，或工具返回的信息一直不够用时，容易重复调用同一个工具。',
+      '准备固定测试题，修改前后分别运行，对比正确率、格式通过率、成本和耗时。',
+      '不一定。服务端并发、模型版本和底层计算差异仍可能让结果略有不同。',
+      '关键事实单独保存，并在摘要后做一次核对；金额、时间、权限等重要信息尽量保留原文。',
+      '按用户或任务记录 token，设置日常基线；突然高出很多时告警，并查看是哪一步上下文过长。',
+      '再用业务代码校验，例如库存不能为负、用户只能操作自己的订单；错误时拒绝执行。',
+      '先建立有标准答案的测试集，统计回答中没有证据支持或与证据冲突的内容占比。',
+      '给每个 Agent 清楚的职责和输入输出；由一个调度者分配任务，并共享已完成事项。',
+      'ReAct 是边想边做；Plan-and-Execute 是先列出计划，再按计划执行，必要时重新规划。',
+      '审批流规则明确且风险高，应该以固定 Workflow 为主，只让模型辅助理解材料。',
+      '临时会话可放内存；需要断点恢复、多实例共享或审计时，应放数据库。',
+      '说明已经完成什么、卡在哪里、尝试过什么，并给出补充信息或转人工的下一步。',
+      '先用搜索或路由只挑出少量相关工具，再交给主模型选择，避免一次塞入几十个工具。',
+      '给每次业务操作一个唯一幂等键；重试时沿用同一个键，服务端发现已处理就直接返回旧结果。',
+      '通常由发起业务请求的服务生成，并和操作结果一起保存在数据库中。',
+      '付款、退款、删除数据、对外发送消息、修改权限等难以撤销或影响他人的操作。',
+      '用验证集测试不同阈值，在正确率、成本和延迟之间选一个业务能接受的平衡点。',
+      'RAG 用于补充和更新知识；微调主要改变模型的表达习惯或特定能力。知识经常变时优先 RAG。',
+      '余弦相似度看向量方向是否相近；欧氏距离看两个点实际离多远。文本检索常用余弦相似度。',
+      '太小会把完整意思切碎，太大会混入无关内容、增加成本，还可能降低召回精度。',
+      '用过就说真实产品和场景；没用过可答：做小项目用 Chroma/FAISS，生产选型还要看规模与运维。',
+      'BM25 是经典关键词排序算法：词在文档里越有代表性，文档分数通常越高。',
+      '先从 5～20 开始，用测试集比较；k 太小容易漏答案，太大则噪声和成本上升。',
+      '先收集真实问题，请同学或业务人员标少量样本；也可用规则和人工抽查建立第一版基线。',
+      '密码、密钥、身份证号等敏感数据不保存；临时情绪和未经确认的推断也不应变成长久记忆。',
+      '抽样把摘要和原对话逐项比较，重点检查人物、数字、时间、否定词和任务约束。',
+      '文档删除时根据文档 ID 找到关联的所有 chunk 和向量，做事务删除或标记失效后统一清理。',
+      '它不是只看最终答案，而是检查 Agent 每一步是否选对工具、参数是否正确、有没有多余绕路。',
+      '保存模型版本、Prompt 版本、工具结果和状态变化，在测试环境用相同输入重放；外部数据要记录快照。',
+      '首 token 延迟是用户多久看到第一个字；总延迟是整次回答全部完成所需时间。',
+      '旧缓存可能与最新数据冲突。可设置过期时间，并在数据更新时主动让相关缓存失效。',
+      '不要死板比对整段文字；检查 JSON 结构、关键事实、工具调用和语义评分，并允许合理表达差异。',
+      '评测题只用于测试，不放进 Prompt 示例或调试数据；保存来源并划分独立训练、开发、测试集。',
+      '恶意指令藏在网页、邮件或文档里，Agent 读取后被诱导执行危险操作，这就是间接注入。',
+      '立刻撤销旧密钥并生成新密钥，检查调用日志和损失范围，再修复泄露位置并通知相关人员。',
+      '前端发送取消请求，服务端用取消信号中断模型流和后续工具，并把任务状态标记为已取消。',
+      '代理可能缓存响应或缓冲数据，导致流式内容迟迟不显示；还要注意连接超时配置。',
+      '每完成一步就持久化状态和结果。服务重启后，消费者从最后一个成功节点继续，而不是从头执行。',
+      '返回统一的错误码、简短说明和 trace_id；不要把数据库堆栈或密钥等内部信息暴露给用户。',
+      '给同一会话加队列或锁，按顺序处理；也可用版本号发现冲突，让后一条基于最新状态继续。',
+      '可答：我会更早建立评测集和日志，先做可靠的小闭环，再增加复杂工具，避免后期难以定位问题。',
+      '退款接口必须校验用户、订单状态、金额和权限，使用幂等键，并在执行前让用户或客服确认。',
+      '优先用可访问性角色、稳定属性和页面语义定位，失败时重新读取页面；不要只依赖脆弱的坐标。',
+      '不一定。工具设计重叠、参数说明不清或上下文污染时，换强模型只是更贵，根因仍然存在。',
+      '标准答案所在文档没进入候选，就是检索错误；文档已进入上下文但回答仍错，通常是生成或提示问题。',
+      '至少看任务成功率、错误率、平均延迟、单任务成本、工具失败率和人工接管率。',
+      '可选择 Agent 评测、安全、长期记忆或多模态工具调用，并说明想通过什么项目深入，而不是只喊概念。'
+    ];
+    const state = {category:'全部', query:'', mastered:new Set()};
+    const els = {list:document.getElementById('list'), filters:document.getElementById('filters'), search:document.getElementById('search'), title:document.getElementById('result-title'), count:document.getElementById('result-count'), ptext:document.getElementById('progress-text'), pbar:document.getElementById('progress-bar')};
+    try { const saved=JSON.parse(localStorage.getItem('agent-interview-mastered')||'[]'); if(Array.isArray(saved)) state.mastered=new Set(saved.filter(Number.isInteger)); } catch(e) { console.warn('无法读取复习进度',e); }
+    const categories=['全部',...new Set(questions.map(q=>q[0]))];
+    const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+    function save(){try{localStorage.setItem('agent-interview-mastered',JSON.stringify([...state.mastered]));}catch(e){console.warn('无法保存复习进度',e)}}
+    function updateProgress(){const n=state.mastered.size;els.ptext.textContent=`已掌握 ${n} / ${questions.length}`;els.pbar.style.width=`${n/questions.length*100}%`}
+    function renderFilters(){categories.forEach(cat=>{const b=node('button','filter'+(cat===state.category?' active':''),cat);b.type='button';b.addEventListener('click',()=>{state.category=cat;renderFiltersReset();render()});els.filters.appendChild(b)})}
+    function renderFiltersReset(){els.filters.replaceChildren();renderFilters()}
+    function render(){const query=state.query.trim().toLowerCase();const rows=questions.map((q,i)=>({q,i})).filter(({q})=>(state.category==='全部'||q[0]===state.category)&&(!query||q.flat(Infinity).join(' ').toLowerCase().includes(query)));els.list.replaceChildren();els.title.textContent=state.category==='全部'?'全部问题':state.category;els.count.textContent=`找到 ${rows.length} 题`;
+      if(!rows.length){els.list.appendChild(node('div','empty','没有找到相关问题，换个关键词试试。'));return}
+      rows.forEach(({q,i})=>{const d=node('details','item');const s=node('summary');const num=node('span','num',String(i+1).padStart(2,'0'));const center=node('div');center.append(node('div','q',q[1]));const meta=node('div','meta');meta.append(node('span','tag',q[0]));center.append(meta);const chev=node('span','chev','⌄');s.append(num,center,chev);const a=node('div','answer');a.append(node('span','answer-label','小白先这样理解'));a.append(node('p','answer-lead',q[2]));a.append(node('p','points-title','面试时再补充这 3 点：'));const ul=node('ul');q[3].forEach(p=>ul.appendChild(node('li','',p)));a.append(ul);const followBox=node('div','follow-box');followBox.append(node('div','follow','面试官可能追问：'+q[4].replace(/^追问：/,'')));followBox.append(node('p','follow-answer','参考回答：'+followAnswers[i]));a.append(followBox);const bottom=node('div','answer-bottom');const b=node('button','master'+(state.mastered.has(i)?' done':''),state.mastered.has(i)?'✓ 已掌握':'标记已掌握');b.type='button';b.addEventListener('click',e=>{e.preventDefault();state.mastered.has(i)?state.mastered.delete(i):state.mastered.add(i);save();updateProgress();b.classList.toggle('done');b.textContent=state.mastered.has(i)?'✓ 已掌握':'标记已掌握'});bottom.append(b);a.append(bottom);d.append(s,a);els.list.append(d)})}
+    els.search.addEventListener('input',e=>{state.query=e.target.value;render()});renderFilters();render();updateProgress();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "retrieved_at": "2026-06-27",
+  "laws": [
+    {
+      "title": "中华人民共和国民法典",
+      "file": "civil_code.md",
+      "source_id": "ff808081729d1efe01729d50b5c500bf",
+      "promulgation_date": "2020-05-28",
+      "effective_date": "2021-01-01",
+      "status": "有效"
+    },
+    {
+      "title": "中华人民共和国刑法",
+      "file": "criminal_law.md",
+      "source_id": "ff808181796a636a0179822a19640c92",
+      "promulgation_date": "2020-12-26",
+      "effective_date": "2021-03-01",
+      "status": "有效"
+    },
+    {
+      "title": "中华人民共和国民事诉讼法",
+      "file": "civil_procedure_law.md",
+      "source_id": "ff8081818a21dc13018b425303b7086d",
+      "promulgation_date": "2023-09-01",
+      "effective_date": "2024-01-01",
+      "status": "有效"
+    },
+    {
+      "title": "中华人民共和国劳动合同法",
+      "file": "labor_contract_law.md",
+      "source_id": "2c909fdd678bf17901678bf74d7106b3",
+      "promulgation_date": "2012-12-28",
+      "effective_date": "2013-07-01",
+      "status": "有效"
+    },
+    {
+      "title": "中华人民共和国个人信息保护法",
+      "file": "personal_information_protection_law.md",
+      "source_id": "ff8081817b6472a3017b656cc2040044",
+      "promulgation_date": "2021-08-20",
+      "effective_date": "2021-11-01",
+      "status": "有效"
+    },
+    {
+      "title": "中华人民共和国公司法",
+      "file": "company_law.md",
+      "source_id": "ff8081818c9108eb018cb6922f750c07",
+      "promulgation_date": "2023-12-29",
+      "effective_date": "2024-07-01",
+      "status": "有效"
+    }
+  ]
+}

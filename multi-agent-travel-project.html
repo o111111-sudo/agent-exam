@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多 Agent 旅行规划助手｜完整项目制作手册</title>
+  <style>
+    :root { --ink:#172033; --muted:#5f6878; --line:#d9dee8; --paper:#fff; --soft:#f4f7fa; --nav:#172b3a; --green:#19735b; --gold:#bf7a20; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--soft); font:15px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+    .layout { display:grid; grid-template-columns:260px minmax(0,1fr); min-height:100vh; }
+    aside { position:sticky; top:0; height:100vh; padding:28px 20px; color:#fff; background:var(--nav); overflow:auto; }
+    aside strong { display:block; margin-bottom:14px; font-size:18px; }
+    aside a { display:block; padding:7px 9px; color:#d9e6eb; text-decoration:none; border-left:2px solid transparent; }
+    aside a:hover { color:#fff; border-color:#60c2a5; }
+    main { min-width:0; }
+    header { padding:52px clamp(24px,6vw,80px) 44px; color:#fff; background:#244b5a; }
+    header p { max-width:850px; color:#e1edf0; }
+    h1 { margin:8px 0 12px; font-size:clamp(32px,5vw,60px); line-height:1.12; letter-spacing:0; }
+    .eyebrow { margin:0; color:#8ce0c6; font-weight:700; text-transform:uppercase; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+    .badge { padding:5px 9px; color:#e9f8f3; border:1px solid #638795; border-radius:4px; }
+    .content { width:min(1100px,calc(100% - 40px)); margin:28px auto 70px; }
+    section { margin:0 0 18px; padding:30px; background:var(--paper); border:1px solid var(--line); border-radius:6px; }
+    h2 { margin:0 0 14px; font-size:28px; letter-spacing:0; }
+    h3 { margin:30px 0 12px; font-size:21px; letter-spacing:0; }
+    h4 { margin:24px 0 10px; font-size:17px; }
+    p { color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:14px 0; }
+    th,td { padding:11px 12px; text-align:left; vertical-align:top; border:1px solid var(--line); }
+    th { background:#edf3f4; }
+    pre { overflow:auto; margin:12px 0 20px; padding:18px; color:#e8edf2; background:#15222c; border-radius:5px; line-height:1.6; }
+    code { font-family:"SFMono-Regular",Consolas,monospace; }
+    :not(pre)>code { padding:2px 5px; color:#145a48; background:#e8f3ef; border-radius:3px; }
+    .note { margin:16px 0; padding:14px 16px; background:#eef8f4; border-left:4px solid var(--green); }
+    .warn { background:#fff6e8; border-color:var(--gold); }
+    .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .flow div { padding:12px; background:#f1f5f6; border:1px solid var(--line); border-radius:4px; }
+    @media (max-width:800px) { .layout{display:block} aside{position:relative;height:auto} .flow{grid-template-columns:1fr} section{padding:22px} }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <strong>项目目录</strong>
+      <a href="#overview">项目概览</a>
+      <a href="#architecture">架构与目录</a>
+      <a href="#setup">安装配置</a>
+      <a href="#mcp">MCP 工具</a>
+      <a href="#graph">多 Agent 工作流</a>
+      <a href="#api">FastAPI 接口</a>
+      <a href="#iterations">迭代处理细节</a>
+      <a href="#tests">测试与验收</a>
+      <a href="#resume">简历写法</a>
+    </aside>
+    <main>
+      <header>
+        <p class="eyebrow">Multi Agent · MCP · LangGraph</p>
+        <h1>多 Agent 旅行规划助手</h1>
+        <p>将旅行规划拆成需求分析、目的地研究、交通住宿、预算核算、行程生成和质量复核六个角色，并用 MCP 提供可复算的预算与路线工具。</p>
+        <div class="badges"><span class="badge">FastAPI</span><span class="badge">LangGraph</span><span class="badge">LangChain</span><span class="badge">MCP Server</span><span class="badge">Pydantic</span><span class="badge">LLM API</span></div>
+      </header>
+      <div class="content">
+        <section id="overview">
+          <h2>1. 项目概览</h2>
+          <p>用户提供出发地、目的地、天数、预算和偏好。多个 Agent 共享一个 <code>TravelState</code>，按职责产生中间结果；复核不通过时，工作流最多返工一次。</p>
+          <div class="flow"><div>Requirement Agent<br>结构化需求</div><div>Research Agent<br>目的地资料</div><div>Transport Agent<br>交通住宿</div><div>Budget Agent<br>MCP 预算核算</div><div>Planner Agent<br>逐日行程</div><div>Review Agent<br>检查并返工</div></div>
+          <div class="note">项目边界：未接入实时机票、酒店或天气接口时，只能输出估算区间，并明确提示用户下单前核实。</div>
+        </section>
+
+        <section id="architecture">
+          <h2>2. 架构与目录</h2>
+          <pre><code>multi_agent_travel_planner/
+  app/
+    main.py              # FastAPI 入口
+    config.py            # 环境变量
+    schemas.py           # 请求和响应模型
+    llm.py               # 模型调用封装
+    mcp_client.py        # MCP Client
+    graph.py             # LangGraph 工作流
+  mcp_servers/
+    travel_tools_server.py
+  data/city_notes/       # 有出处的城市资料
+  tests/test_travel_graph.py
+  .env
+  requirements.txt</code></pre>
+        </section>
+
+        <section id="setup">
+          <h2>3. 安装与配置</h2>
+          <pre><code>pip install fastapi uvicorn python-dotenv pydantic \
+  langchain langchain-openai langgraph mcp langchain-mcp-adapters \
+  pytest pytest-asyncio</code></pre>
+          <h3>.env</h3>
+          <pre><code>AI_BASE_URL=https://你的模型厂商兼容接口/v1
+AI_API_KEY=你的API_KEY
+AI_MODEL=你的聊天模型名称</code></pre>
+          <h3>app/llm.py</h3>
+          <pre><code>from langchain_openai import ChatOpenAI
+from app.config import settings
+
+def get_llm():
+    if not all([settings.ai_base_url, settings.ai_api_key, settings.ai_model]):
+        raise RuntimeError("请先配置模型环境变量")
+    return ChatOpenAI(
+        model=settings.ai_model,
+        api_key=settings.ai_api_key,
+        base_url=settings.ai_base_url,
+        temperature=0.2,
+        timeout=60,
+        max_retries=2
+    )</code></pre>
+        </section>
+
+        <section id="mcp">
+          <h2>4. MCP 工具</h2>
+          <p>预算和路线强度属于确定性计算，不交给模型口算。工具独立运行在 MCP Server，由 Agent 通过 MCP Client 调用。</p>
+          <pre><code>from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("travel-tools")
+
+@mcp.tool()
+def estimate_budget(days: int, hotel_per_night: int,
+                    food_per_day: int, transport_total: int) -> dict:
+    hotel_total = max(days - 1, 0) * hotel_per_night
+    food_total = days * food_per_day
+    total = hotel_total + food_total + transport_total
+    return {"hotel_total": hotel_total, "food_total": food_total,
+            "transport_total": transport_total, "estimated_total": total}
+
+@mcp.tool()
+def check_route_load(days: int, places_count: int) -> dict:
+    average = places_count / max(days, 1)
+    return {"avg_places_per_day": average, "too_tight": average > 3}
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")</code></pre>
+          <h3>app/mcp_client.py</h3>
+          <pre><code>import sys
+from pathlib import Path
+from langchain_mcp_adapters.client import MultiServerMCPClient
+
+ROOT = Path(__file__).resolve().parent.parent
+
+async def load_mcp_tools():
+    client = MultiServerMCPClient({"travel_tools": {
+        "command": sys.executable,
+        "args": [str(ROOT / "mcp_servers" / "travel_tools_server.py")],
+        "transport": "stdio"
+    }})
+    return await client.get_tools()</code></pre>
+        </section>
+
+        <section id="graph">
+          <h2>5. 多 Agent 工作流</h2>
+          <pre><code>class TravelState(TypedDict):
+    requirement: dict
+    research_notes: str
+    transport_plan: str
+    candidate_places: list[str]
+    budget_result: dict
+    route_check: dict
+    within_budget: bool
+    itinerary: str
+    review_passed: bool
+    review_issues: list[str]
+    revision_count: int
+    final_plan: str
+    sources: list[dict]
+
+def review_route(state: TravelState) -> str:
+    if state["review_passed"] or state["revision_count"] >= 1:
+        return "finish"
+    return "revise"
+
+graph.add_edge("requirement", "research")
+graph.add_edge("research", "transport")
+graph.add_edge("transport", "tools")
+graph.add_edge("tools", "planner")
+graph.add_edge("planner", "review")
+graph.add_conditional_edges(
+    "review", review_route,
+    {"revise": "revise", "finish": END}
+)
+graph.add_edge("revise", "review")</code></pre>
+          <div class="note">Planner 必须同时接收研究资料、交通住宿方案和预算结果。原始版本生成了 <code>transport_plan</code> 却没有传给 Planner，该问题已在迭代设计中修正。</div>
+        </section>
+
+        <section id="api">
+          <h2>6. FastAPI 接口</h2>
+          <pre><code>from pydantic import BaseModel, Field
+
+class TravelRequest(BaseModel):
+    user_id: int = Field(gt=0)
+    destination: str = Field(min_length=2, max_length=50)
+    days: int = Field(ge=1, le=30)
+    budget: int = Field(gt=0, le=1_000_000)
+    preference: str = Field(default="轻松路线", max_length=300)
+    departure: str | None = None
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.post("/travel/plan")
+async def plan_travel(request: TravelRequest):
+    result = await travel_graph.ainvoke(build_initial_state(request))
+    return {
+        "final_plan": result["final_plan"],
+        "estimated_total": result["budget_result"]["estimated_total"],
+        "within_budget": result["within_budget"],
+        "route_too_tight": result["route_check"]["too_tight"],
+        "warnings": result["review_issues"],
+        "sources": result["sources"]
+    }</code></pre>
+        </section>
+
+        <section id="iterations">
+          <h2>7. 迭代处理细节</h2>
+          <table><thead><tr><th>版本</th><th>解决问题</th><th>主要改动</th><th>验收</th></tr></thead><tbody>
+            <tr><td>V1 基础闭环</td><td>流程无法串联</td><td>六个角色顺序执行，共享 TravelState</td><td>能够返回完整计划</td></tr>
+            <tr><td>V2 结构化</td><td>模型 JSON 不稳定</td><td>Pydantic 校验；MCP 返回 dict；预算参数来自请求</td><td>非法参数返回 422</td></tr>
+            <tr><td>V3 条件返工</td><td>复核不通过仍直接结束</td><td>增加质量字段、条件边和一次返工上限</td><td>超预算或过满时重规划</td></tr>
+            <tr><td>V4 真实数据</td><td>景点、价格可能被编造</td><td>接入带来源资料；增加缓存、超时、日志和 sources</td><td>关键事实可追溯</td></tr>
+          </tbody></table>
+          <h3>V2：两个工具真正参与决策</h3>
+          <pre><code>async def tools_agent(state: TravelState):
+    tools = {tool.name: tool for tool in await load_mcp_tools()}
+    missing = {"estimate_budget", "check_route_load"} - tools.keys()
+    if missing:
+        raise RuntimeError(f"MCP 工具缺失：{sorted(missing)}")
+
+    req = state["requirement"]
+    state["budget_result"] = await tools["estimate_budget"].ainvoke({
+        "days": req["days"], "hotel_per_night": req.get("hotel_per_night", 400),
+        "food_per_day": req.get("food_per_day", 200),
+        "transport_total": req.get("transport_total", 800)
+    })
+    state["route_check"] = await tools["check_route_load"].ainvoke({
+        "days": req["days"], "places_count": len(state["candidate_places"])
+    })
+    state["within_budget"] = (
+        state["budget_result"]["estimated_total"] <= req["budget"]
+    )
+    return state</code></pre>
+          <h3>V3：复核与返工</h3>
+          <pre><code>def review_agent(state: TravelState):
+    issues = []
+    if not state["within_budget"]:
+        issues.append("预计费用超过预算")
+    if state["route_check"].get("too_tight"):
+        issues.append("平均每天景点过多")
+    state["review_issues"] = issues
+    state["review_passed"] = not issues
+    return state</code></pre>
+          <h3>V4：数据边界</h3>
+          <div class="note warn">天气必须标注查询日期；机票、酒店和开放时间没有实时接口时不得声称为实时数据；价格只能写估算区间，并提示下单前核实。</div>
+        </section>
+
+        <section id="tests">
+          <h2>8. 测试与验收</h2>
+          <table><thead><tr><th>场景</th><th>输入</th><th>预期</th></tr></thead><tbody>
+            <tr><td>正常规划</td><td>成都、4 天、5000 元</td><td>返回逐日计划和预算判断</td></tr>
+            <tr><td>预算不足</td><td>上海、5 天、1000 元</td><td>触发一次返工并警告</td></tr>
+            <tr><td>路线过满</td><td>2 天、10 个景点</td><td>减少景点</td></tr>
+            <tr><td>非法参数</td><td>天数 0、预算负数</td><td>返回 422</td></tr>
+            <tr><td>MCP 异常</td><td>工具服务不可用</td><td>返回可理解错误并记录日志</td></tr>
+            <tr><td>模型超时</td><td>模拟超时</td><td>返回 504，不泄露 Key</td></tr>
+          </tbody></table>
+          <pre><code>pytest -q
+uvicorn app.main:app --reload
+# 浏览器打开 http://127.0.0.1:8000/docs</code></pre>
+          <div class="note">最终标准：至少 10 组需求，成功率不低于 90%；每个计划包含预算、路线强度、警告和来源；最多返工一次；日志不得出现 API Key。</div>
+        </section>
+
+        <section id="resume">
+          <h2>9. 简历写法</h2>
+          <p><strong>项目：</strong>基于 LangGraph + MCP 的多 Agent 旅行规划助手</p>
+          <ul><li>将旅行规划拆分为六个角色 Agent，通过共享状态传递结构化中间产物。</li><li>使用 MCP 封装预算核算和路线强度检查，减少模型计算错误。</li><li>使用条件边实现质量复核与自动返工，并限制循环次数。</li><li>通过 Pydantic、超时处理、日志和测试集提升服务稳定性。</li></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

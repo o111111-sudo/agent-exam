@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>律问 · AI 法律助手</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">律</div>
+          <span class="brand-name">律问</span>
+          <button class="icon-button sidebar-close" id="sidebarClose" aria-label="关闭侧栏">×</button>
+        </div>
+
+        <button class="new-chat" id="newChat">
+          <span class="plus">＋</span>
+          <span>新对话</span>
+        </button>
+
+        <nav class="primary-nav" aria-label="主要导航">
+          <button class="nav-item active">
+            <span class="nav-icon">⌕</span><span>法律咨询</span>
+          </button>
+          <button class="nav-item" id="knowledgeButton">
+            <span class="nav-icon">▤</span><span>法律知识库</span>
+          </button>
+        </nav>
+
+        <div class="history-section">
+          <p class="section-label">最近对话</p>
+          <div id="historyList" class="history-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="status-line"><span class="status-dot"></span> 服务已连接</div>
+          <div class="user-card">
+            <div class="avatar">H</div>
+            <div><strong>法律学习者</strong><span>个人空间</span></div>
+            <button class="more-button" aria-label="更多">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" aria-label="打开侧栏">☰</button>
+          <div class="model-title">
+            <span id="currentTitle">新对话</span>
+            <span class="model-badge">法律 RAG</span>
+          </div>
+          <div class="top-actions">
+            <button class="plain-button" id="clearChat">清空对话</button>
+            <a class="icon-button" href="/docs" target="_blank" aria-label="接口文档">⋯</a>
+          </div>
+        </header>
+
+        <section class="chat-scroll" id="chatScroll">
+          <div class="welcome" id="welcome">
+            <div class="welcome-mark">律</div>
+            <h1>你好，我是律问</h1>
+            <p>你的中国法律知识学习助手。基于本地法律文档回答，并尽可能标明法条来源。</p>
+            <div class="suggestion-grid">
+              <button class="suggestion" data-prompt="公司拖欠工资，我应该如何维护自己的权益？">
+                <span class="suggestion-icon blue">薪</span>
+                <span><strong>劳动权益</strong><small>公司拖欠工资怎么办？</small></span>
+                <i>→</i>
+              </button>
+              <button class="suggestion" data-prompt="签订合同时，违约金条款需要注意什么？">
+                <span class="suggestion-icon violet">合</span>
+                <span><strong>合同纠纷</strong><small>违约金条款怎么约定？</small></span>
+                <i>→</i>
+              </button>
+              <button class="suggestion" data-prompt="房东不退租房押金，我可以怎么处理？">
+                <span class="suggestion-icon amber">租</span>
+                <span><strong>房屋租赁</strong><small>房东不退押金怎么办？</small></span>
+                <i>→</i>
+              </button>
+              <button class="suggestion" data-prompt="公司收集员工个人信息需要遵守哪些规定？">
+                <span class="suggestion-icon green">隐</span>
+                <span><strong>个人信息</strong><small>企业可以收集哪些信息？</small></span>
+                <i>→</i>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <textarea id="messageInput" rows="1" maxlength="4000" placeholder="输入你的法律问题…" aria-label="输入法律问题"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-tools">
+                <button type="button" class="tool-button" title="当前知识库">▤ <span>中国法律库</span></button>
+                <span class="rag-state"><i></i> RAG 已开启</span>
+              </div>
+              <button class="send-button" id="sendButton" type="submit" aria-label="发送" disabled>↑</button>
+            </div>
+          </form>
+          <p class="disclaimer">内容由 AI 生成，仅供法律学习与一般信息参考，不构成正式法律意见</p>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
